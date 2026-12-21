@@ -2,7 +2,7 @@
 
 > **Accept this assignment:** [GitHub Classroom Link](https://classroom.github.com/a/ttYZnDoc)
 >
-> **Due:** January 26, 2026 at 11:59 PM EST
+> **Due:** February 1, 2027 at 11:59 PM EST
 >
 > Click the link above to create your private repository for this assignment. Complete your work in Google Colab, then push your notebook to the repository before the deadline.
 
@@ -404,7 +404,7 @@ While this assignment is comprehensive in scope, it's designed to be completable
 - Use meaningful names for models and experiments.
 
 ### Leverage GenAI Tools Effectively (Critical for 1-Week Timeline)
-Since this assignment must be completed in 7 days, **using AI coding assistants is essential** to accelerate implementation while you focus on the analytical components:
+Since this assignment is designed to be completed in 7 days, **using AI coding assistants is essential** to accelerate implementation while you focus on the analytical components:
 
 **DO use GenAI for:**
 - **Boilerplate code**: Data loading, train/test splits, metric computation
@@ -520,7 +520,7 @@ This assignment is submitted via **GitHub Classroom**. Follow these steps:
 
 5. **Verify submission**: Check that your latest commit appears in your GitHub repository before the deadline
 
-**Deadline**: January 26, 2026 at 11:59 PM EST
+**Deadline**: February 1, 2027 at 11:59 PM EST
 
 ### What to Submit
 Submit **one Jupyter notebook** (.ipynb file) in your GitHub Classroom repository.
@@ -603,7 +603,7 @@ Before submitting, verify:
 - [ ] File is named correctly
 
 ### Deadline
-**One week from assignment release** (7 calendar days)
+**February 1, 2027 at 11:59 PM EST**
 
 Late submissions will be penalized according to the course late policy.
 
