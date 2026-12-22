@@ -319,7 +319,7 @@ import shutil
 from pathlib import Path
 from sklearn.metrics import roc_auc_score
 
-def evaluate_classifier(zip_path: str, classify_email_fn) -> float:
+def evaluate_on_zip(zip_path: str, classify_email_fn) -> float:
     """
     Evaluate a classifier's performance on a dataset contained in a zip archive.
 
@@ -341,12 +341,15 @@ def evaluate_classifier(zip_path: str, classify_email_fn) -> float:
             zip_ref.extractall(dataset_dir)
         temp_extracted = True  # Mark that we extracted files
 
+    # The spam and ham folders may sit inside another folder in the archive
+    data_root = next(dataset_dir.rglob("spam")).parent
+
     # Step 3: Prepare to collect the data
     emails = []
     labels = []
 
     # Traverse the spam folder
-    spam_folder = dataset_dir / "spam"
+    spam_folder = data_root / "spam"
     for file_path in spam_folder.iterdir():
         if file_path.is_file():
             with open(file_path, 'r', encoding='utf-8', errors='ignore') as file:
@@ -355,7 +358,7 @@ def evaluate_classifier(zip_path: str, classify_email_fn) -> float:
                 labels.append(1)  # Spam is labeled as 1
 
     # Traverse the ham folder
-    ham_folder = dataset_dir / "ham"
+    ham_folder = data_root / "ham"
     for file_path in ham_folder.iterdir():
         if file_path.is_file():
             with open(file_path, 'r', encoding='utf-8', errors='ignore') as file:
@@ -379,7 +382,7 @@ def evaluate_classifier(zip_path: str, classify_email_fn) -> float:
 
 You can call this function in your notebook to evaluate individual models during development:
 ```python
-auc_score = evaluate_classifier('training.zip', classify_email)
+auc_score = evaluate_on_zip('training.zip', classify_email)
 print(f"Model AUC Score: {auc_score:.4f}")
 ```
 
