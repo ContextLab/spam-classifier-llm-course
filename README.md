@@ -242,6 +242,8 @@ For each classifier:
 
 Your assignment will be graded according to the following breakdown:
 
+Clear code, writing and figures count within each part.
+
 ### Technical Implementation (40 points)
 - **Traditional ML Models (15 points)**
   - Two different traditional ML classifiers properly implemented (8 pts)
@@ -285,12 +287,6 @@ Your assignment will be graded according to the following breakdown:
 ### Real-World Considerations (5 points)
 - Discussion of class imbalance handling (2 pts)
 - Deployment scenario recommendations with justification (3 pts)
-
-### Documentation and Presentation (15 points)
-- Code quality: clean, readable, well-commented (5 pts)
-- Markdown documentation: clear, thorough, well-organized (5 pts)
-- Visualizations: informative and professional (3 pts)
-- Reflection and insights: thoughtful and substantive (2 pts)
 
 ### Bonus Points (+1 point each, up to +5)
 - **Exceptionally thorough analysis** that goes beyond requirements
