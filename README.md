@@ -292,14 +292,14 @@ Your assignment will be graded according to the following breakdown:
 - Visualizations: informative and professional (3 pts)
 - Reflection and insights: thoughtful and substantive (2 pts)
 
-### Bonus Points (up to 10 points)
-- **Exceptionally thorough analysis** that goes beyond requirements (+5 pts)
-- **Novel techniques or insights** not covered in class (+5 pts)
-- **Additional robustness tests** (e.g., multilingual spam, zero-day attacks) (+3 pts)
-- **Deployment-ready code** with API endpoint or containerization (+5 pts)
-- **Interactive demo** or visualization tool (+3 pts)
+### Bonus Points (+1 point each, up to +5)
+- **Exceptionally thorough analysis** that goes beyond requirements
+- **Novel techniques or insights** not covered in class
+- **Additional robustness tests** (e.g., multilingual spam, zero-day attacks)
+- **Deployment-ready code** with API endpoint or containerization
+- **Interactive demo** or visualization tool
 
-Note: Maximum score is capped at 110/100.
+Note: Maximum score is capped at 105/100.
 
 ## Evaluation Metrics
 
