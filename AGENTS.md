@@ -26,7 +26,7 @@ spam-classifier-llm-course/
 ## Conventions
 
 - Notebook opens in Colab via badge at top
-- Students fork via GitHub Classroom, not direct clone
+- Students work in the marimo version, `book/content/assignments/spam.py` in the course repository, opened in molab. The `.ipynb` here is the older Jupyter version.
 - Dataset extracted in notebook, not pre-extracted
 
 ## Anti-Patterns

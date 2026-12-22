@@ -1,10 +1,10 @@
 # Assignment 2: Advanced SPAM Classifier with Multi-Method Comparison
 
-> **Accept this assignment:** [GitHub Classroom Link](https://classroom.github.com/a/ttYZnDoc)
+> **Start here:** [Open the notebook](https://molab.marimo.io/github/ContextLab/llm-course/blob/main/book/content/assignments/spam.py)
 >
 > **Due:** February 1, 2027 at 11:59 PM EST
 >
-> Click the link above to create your private repository for this assignment. Complete your work in Google Colab, then push your notebook to the repository before the deadline.
+> Click the link above to open the starter notebook in your browser. There is nothing to install.
 
 ---
 
@@ -183,13 +183,13 @@ Justify your recommendations with evidence from your experiments.
 
 ## Deliverables
 
-Submit a **single Jupyter notebook** that includes:
+Submit a **single marimo notebook** that includes:
 
 ### 1. Code Implementation
 - All classifier implementations with clear documentation
 - Training and evaluation code
 - Utility functions for metrics, visualization, etc.
-- Must run in a clean Google Colab instance without errors
+- Must run from a fresh start in molab without errors
 
 ### 2. Markdown Documentation
 Your notebook must include well-written markdown sections:
@@ -495,43 +495,26 @@ If you use external datasets, you must cite them clearly in your notebook.
 
 ## Submission Guidelines
 
-### GitHub Classroom Submission
+### How to Submit
 
-This assignment is submitted via **GitHub Classroom**. Follow these steps:
+1. **Open the starter notebook**: [open it in molab](https://molab.marimo.io/github/ContextLab/llm-course/blob/main/book/content/assignments/spam.py) and sign in with a Google or GitHub account. Press **Fork** to make your own copy, which molab saves for you.
+2. **Do the work** in that notebook.
+3. **Submit**: sign in with the button at the top of the notebook, then press **Submit** at the bottom. You can submit again until the deadline; your last submission counts.
 
-1. **Accept the assignment**: Click the [assignment link](https://classroom.github.com/a/ttYZnDoc) to create your private fork of the repository.
-   - Assignment repository: [github.com/ContextLab/spam-classifier-llm-course](https://github.com/ContextLab/spam-classifier-llm-course)
-
-2. **Clone your repository**: 
-   ```bash
-   git clone https://github.com/ContextLab/spam-classifier-llm-course-YOUR_USERNAME.git
-   ```
-
-3. **Complete your work**: 
-   - Work in Google Colab, Jupyter, or your preferred environment
-   - Save your notebook to the repository
-
-4. **Commit and push your changes (if working locally)**:
-   ```bash
-   git add .
-   git commit -m "Complete SPAM classifier assignment"
-   git push
-   ```
-
-5. **Verify submission**: Check that your latest commit appears in your GitHub repository before the deadline
+If the Submit button doesn't work, download the notebook from the notebook menu (a `.py` file) and upload it to this assignment on Canvas before the deadline. [More about submitting](https://context-lab.com/llm-course/assignments/).
 
 **Deadline**: February 1, 2027 at 11:59 PM EST
 
 ### What to Submit
-Submit **one Jupyter notebook** (.ipynb file) in your GitHub Classroom repository.
+Submit **one marimo notebook**, as described above.
 
 ### Notebook Requirements
 Your notebook must:
-1. **Run from top to bottom without errors** in a clean Google Colab environment
+1. **Run from top to bottom without errors** from a fresh start in molab
 2. **Include all necessary code** for training, evaluation, and analysis
 3. **Download any required data/models** within the notebook (don't assume files are present)
 4. **Set random seeds** for reproducibility (e.g., `np.random.seed(42)`)
-5. **Have a reasonable runtime**: Full execution should complete in under 60 minutes on Colab (use DistilBERT instead of BERT-base to stay within this constraint)
+5. **Have a reasonable runtime**: Full execution should complete in under 60 minutes (use DistilBERT instead of BERT-base to stay within this constraint)
 
 ### Organization
 Structure your notebook with clear sections:
@@ -585,13 +568,13 @@ Structure your notebook with clear sections:
 - Use **tables** for metric comparisons
 
 ### File Naming
-Name your file: `LastName_FirstName_Assignment2.ipynb`
+Name your file: `LastName_FirstName_Assignment2.py`
 
-Example: `Smith_Jane_Assignment2.ipynb`
+Example: `Smith_Jane_Assignment2.py`
 
 ### Pre-Submission Checklist
 Before submitting, verify:
-- [ ] Notebook runs completely in a fresh Colab instance
+- [ ] Notebook runs completely from a fresh start
 - [ ] All required components are implemented (3+ models, evaluation, error analysis, adversarial testing)
 - [ ] All metrics are reported for all models
 - [ ] At least 20 error cases are analyzed
@@ -646,7 +629,7 @@ The best submissions will show:
 **Remember:** The 7-day timeline is realistic because:
 1. GenAI can generate boilerplate code (training loops, metrics, visualizations)
 2. DistilBERT trains faster than BERT-base
-3. You can run many experiments in parallel on Colab's GPUs
+3. You can run many experiments in parallel on a GPU
 4. The most valuable insights come from *analysis*, not *implementation time*
 
 Good luck, and enjoy building your spam classifier in a week!
