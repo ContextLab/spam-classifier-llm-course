@@ -240,6 +240,8 @@ For each classifier:
 
 ## Grading Rubric (100 points total)
 
+Meeting all of the requirements earns a solid "B." Going above and beyond, or going especially deep into one or more parts of the assignment, moves your work into (potential) "A" territory.
+
 Your assignment will be graded according to the following breakdown:
 
 Clear code, writing and figures count within each part.
