@@ -240,11 +240,11 @@ For each classifier:
 
 ## Grading Rubric (100 points total)
 
-Meeting all of the requirements earns a solid "B." Going above and beyond, or going especially deep into one or more parts of the assignment, moves your work into (potential) "A" territory.
+If you meet all of the requirements, you'll earn a solid "B." To move into (potential) "A" territory, you'll need to go above and beyond, or go especially deep into one or more parts of the assignment. If you're not sure what that might look like, please ask me!
 
 Your assignment will be graded according to the following breakdown:
 
-Clear code, writing and figures count within each part.
+Clear code, writing, and figures count as part of each section below (rather than being scored separately).
 
 ### Technical Implementation (40 points)
 - **Traditional ML Models (15 points)**
