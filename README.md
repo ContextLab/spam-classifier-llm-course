@@ -1,10 +1,10 @@
 # Assignment 2: Advanced SPAM Classifier with Multi-Method Comparison
 
-> **Accept this assignment:** [GitHub Classroom Link](https://classroom.github.com/a/ttYZnDoc)
+> **Getting your repository:** GitHub will email you an invitation to your own private repository ([details below](#getting-your-repository))
 >
 > **Due:** February 1, 2027 at 11:59 PM EST
 >
-> Click the link above to create your private repository for this assignment. Complete your work in Google Colab, then push your notebook to the repository before the deadline.
+> Complete your work in Google Colab, then push your notebook to the repository before the deadline.
 
 ---
 
@@ -496,12 +496,12 @@ If you use external datasets, you must cite them clearly in your notebook.
 
 ## Submission Guidelines
 
-### GitHub Classroom Submission
+### Getting Your Repository
 
-This assignment is submitted via **GitHub Classroom**. Follow these steps:
+I'll make a private repository for you for this assignment, and GitHub will email you an invitation. You'll need to accept the invitation before you can see your repository (or push anything to it). If you can't find the email, try checking your spam folder. Invitations run out after a week, so if yours stops working, please let me know and I'll send you another one.
 
-1. **Accept the assignment**: Click the [assignment link](https://classroom.github.com/a/ttYZnDoc) to create your private fork of the repository.
-   - Assignment repository: [github.com/ContextLab/spam-classifier-llm-course](https://github.com/ContextLab/spam-classifier-llm-course)
+1. **Accept the invitation**: Use the link in the email from GitHub
+   - Template repository (your private version will be based on this template): [github.com/ContextLab/spam-classifier-llm-course](https://github.com/ContextLab/spam-classifier-llm-course)
 
 2. **Clone your repository**: 
    ```bash
@@ -524,7 +524,7 @@ This assignment is submitted via **GitHub Classroom**. Follow these steps:
 **Deadline**: February 1, 2027 at 11:59 PM EST
 
 ### What to Submit
-Submit **one Jupyter notebook** (.ipynb file) in your GitHub Classroom repository.
+Submit **one Jupyter notebook** (.ipynb file) in your private repository.
 
 ### Notebook Requirements
 Your notebook must:
