@@ -476,7 +476,7 @@ If your models aren't performing well:
 - [TextAttack: Framework for Adversarial Attacks](https://github.com/QData/TextAttack)
 
 ### Handling Imbalanced Data
-- [Learning from Imbalanced Data](https://www.jair.org/index.php/jair/article/view/10302)
+- [Learning from Imbalanced Data](https://doi.org/10.1109/TKDE.2008.239)
 - [SMOTE: Synthetic Minority Over-sampling](https://arxiv.org/abs/1106.1813)
 
 ### Python Libraries
