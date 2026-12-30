@@ -145,8 +145,8 @@ Cross-validating a neural model means training it five times, which can take a w
 
 #### Feature Importance Analysis (5 points)
 
-- For your traditional models, which features matter most? (Use the feature coefficients or SHAP values.)
-- For your neural model, use attention visualization or probing classifiers
+- For your traditional models, which features matter most? (Use the feature coefficients, or [SHAP](https://shap.readthedocs.io/) values, which estimate how much each feature contributed to a prediction.)
+- For your neural model, use attention visualization (which words does the model focus on?) or probing classifiers (small classifiers that you train on the model's internal representations, to see what information is in there)
 - Which words and patterns are most strongly associated with spam? What about ham?
 
 ### Part 4: Adversarial Testing (10 points)
@@ -173,7 +173,7 @@ You might find that changing the case does nothing at all. The emails are alread
 
 - How did you handle class imbalance in training? (The classes in this dataset are close to balanced, so your answer might be that you didn't need to.)
 - What would happen if the mix of spam and ham changed once your classifier was in use?
-- Should you use sampling techniques (e.g., SMOTE or undersampling)?
+- Should you use sampling techniques (e.g., SMOTE, which makes up new examples of the smaller class, or undersampling, which leaves out some examples of the larger one)?
 
 #### Deployment Scenarios (3 points)
 
@@ -269,7 +269,7 @@ Clear code, writing, and figures count as part of each section below (rather tha
   - Statistical significance testing (2 pts)
 
 - **Error Analysis (20 points)**
-  - At least 20 mistakes, sorted into categories (8 pts)
+  - At least 20 mistakes (or all of them, if your models made fewer), sorted into categories (8 pts)
   - Patterns that you found in the mistakes (6 pts)
   - A comparison of the mistakes that different models make (3 pts)
   - Feature importance analysis (3 pts)
@@ -286,7 +286,7 @@ Clear code, writing, and figures count as part of each section below (rather tha
 ### Bonus Points (+1 point each, up to +5)
 - **Exceptionally thorough analysis** that goes beyond requirements
 - **Novel techniques or insights** not covered in class
-- **Additional robustness tests** (e.g., multilingual spam, zero-day attacks)
+- **Additional robustness tests** (e.g., multilingual spam, or new tricks that your classifiers have never seen)
 - **Deployment-ready code** with API endpoint or containerization
 - **Interactive demo** or visualization tool
 
@@ -472,7 +472,7 @@ Please check that your notebook:
 
 - Runs from top to bottom without errors in a fresh Colab session, and has its random seeds set
 - Has three classifiers and an ensemble, with every metric reported for each of them
-- Has the error analysis (with at least 20 mistakes) and both kinds of adversarial tests
+- Has the error analysis (with at least 20 mistakes, or all of them if your models made fewer) and both kinds of adversarial tests
 - Shows all of your results and figures
 - Explains what you did and why, and cites any outside resources that you used
 - Has a "Live demo" section that works
