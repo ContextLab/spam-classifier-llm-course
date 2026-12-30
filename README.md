@@ -206,9 +206,36 @@ You'll turn in one notebook, which should include all of your code (for training
 - Use a header for each section, and explain what you're doing before each chunk of code
 - Give your figures titles and labels, and save them as ordinary pictures (e.g., using matplotlib). Interactive figures (e.g., from plotly) won't show up when I look at your work.
 
+## Presenting Your Work (40 points)
+
+You'll present this assignment during the X-hour on **Thursday, February 4 (12:15–1:05)**. You'll have about 10 minutes:
+
+1. **Run your classifier live** (about 4 minutes, 10 points). Show us what it says about a few emails, using the "Live demo" section of your notebook. Please also share a link, so that the whole class can try their own emails.
+2. **Explain a hard part of this assignment on the whiteboard** (about 3 minutes, 20 points). I'll choose the part at random, and you'll find out what it is when you get to the whiteboard. Everyone will get a different part. You won't be able to use notes, your laptop, or AI.
+3. **Answer questions** from me and your classmates (about 2 minutes, 10 points).
+
+The best way to prepare is to make sure that you understand how *all* of your notebook works. Try explaining each part out loud, without looking at your code!
+
+### Sharing Your Demo
+
+Your repository is private, so your classmates can't open it. To make a link that they can use:
+
+1. In Colab, choose **File > Save a copy in Drive**.
+2. In the copy, delete everything except the setup, one of your traditional classifiers, and the "Live demo" section. (Your transformer takes too long to train in class. Please pick a traditional classifier that trains quickly.)
+3. Uncomment the last line of the demo.
+4. Click **Share**, change "Restricted" to "Anyone with the link", and copy the link.
+5. Open the link in a private browser window to make sure that it opens. Then run the whole copy in a fresh session. It should be ready to use in less than 2 minutes.
+6. Post your link on Discord on the day of the session, before 12:15.
+
+If your notebook is late, or if you can't make it to the session, you'll present to me during an office hour within 1 week of the X-hour. The [syllabus](https://context-lab.com/llm-course/syllabus/) has the details.
+
+---
+
 ## Grading Rubric (100 points total)
 
 If you meet all of the requirements, you'll earn a solid "B." To move into (potential) "A" territory, you'll need to go above and beyond, or go especially deep into one or more parts of the assignment. If you're not sure what that might look like, please ask me!
+
+Your notebook is scored out of 100 points, using the categories below. That score counts for 60 of the 100 points for this assignment, and your presentation is worth the other 40. For example, if you earn 90 points for your notebook and 34 for your presentation, your grade would be 0.6 × 90 + 34 = 88.
 
 Clear code, writing, and figures count as part of each section below (rather than being scored separately). The [syllabus](https://context-lab.com/llm-course/syllabus/) explains how the rest of the grading process works.
 
@@ -448,6 +475,7 @@ Please check that your notebook:
 - Has the error analysis (with at least 20 mistakes) and both kinds of adversarial tests
 - Shows all of your results and figures
 - Explains what you did and why, and cites any outside resources that you used
+- Has a "Live demo" section that works
 - Has a filled-in "AI disclaimer" section that also says who you worked with (if anyone)
 
 ## Academic Integrity

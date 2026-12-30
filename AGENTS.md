@@ -38,6 +38,7 @@ AI can write code for this assignment. The student needs to do these parts thems
 
 ## Working with the student
 
+- The student will present this assignment to the class: they run the "Live demo" section, explain a part of the assignment on a whiteboard without notes or AI, and answer questions. They won't know which part ahead of time, so help them understand all of it.
 - Students need to understand every line of code that they submit. Explain what you wrote and why, and check that it makes sense to them.
 - Students need to say what they did versus what AI did, in the "AI disclaimer" section at the end of the notebook. Remind them to fill it in, and to include the work that you did.
 - Cite any papers, datasets, and code that the project uses, and check that each citation is real.
