@@ -4,291 +4,257 @@
 >
 > **Due:** February 1, 2027 at 11:59 PM EST
 >
-> Complete your work in Google Colab, then push your notebook to the repository before the deadline.
+> Do your work in the notebook that's already in your repository (I recommend using Google Colab), then save it back to your repository before the deadline.
 
 ---
 
 ## Overview
 
-Spam detection is one of the most successful and widely-deployed applications of machine learning. In this assignment, you will build a comprehensive spam classification system that not only achieves high performance but also provides deep insights into what makes spam detection work—and what makes it fail.
+How does your email program know what's spam? In this assignment you'll build several spam classifiers, compare them, and then try to fool them. Getting a high score on this dataset turns out to be pretty easy, so most of what you'll learn will come from figuring out *why* your classifiers work, and what they still get wrong.
 
-Unlike a simple "build a classifier" task, this assignment requires you to:
-1. **Implement multiple classification approaches** (traditional ML and neural methods)
-2. **Conduct rigorous comparative analysis** across methods
-3. **Perform extensive error analysis** to understand failure modes
-4. **Test adversarial robustness** by trying to fool your own classifier
-5. **Consider real-world deployment constraints** (speed, memory, class imbalance)
+You will:
+1. Implement several classifiers, using both traditional machine learning and neural networks
+2. Compare how well they do, and how fast and large they are
+3. Read through their mistakes, and look for patterns
+4. Try to fool your own classifiers
+5. Think through what it would take to use them on real email
 
-This assignment mirrors real-world ML engineering: you'll make architecture decisions, justify trade-offs, and demonstrate that you understand not just how to build models, but why they work.
+I designed this to be about a week of work, and you'll have a bit longer than that to do it (January 21 to February 1). That assumes you're using AI tools to help you write your code, so that you can spend most of your time on the analysis.
 
-**Timeline:** This assignment is designed to be completed in **1 week (7 days)** while remaining comprehensive in scope. By using GenAI tools to accelerate implementation, you can focus your time on the deeper analytical work—error analysis, robustness testing, and deriving insights—that separates excellent work from good work.
 ## Learning Objectives
 
-By completing this assignment, you will:
-- Understand the full pipeline of text classification from feature engineering to deployment
-- Compare traditional ML vs. neural approaches on the same task
-- Learn to properly evaluate classifiers using multiple metrics
-- Develop skills in systematic error analysis and debugging ML models
-- Think adversarially about model robustness
-- Make informed decisions about model selection based on performance/efficiency trade-offs
+By the end of this assignment, you will be able to:
+- Build a complete text classification pipeline, from designing features through choosing a model to deploy
+- Compare traditional and neural approaches to the same task
+- Evaluate classifiers using several different metrics
+- Analyze a model's errors systematically, and use them to debug it
+- Test a model the way an adversary would
+- Choose between models by weighing their performance against their speed and size
 
 ## Dataset
 
-A sample dataset is provided ([`training.zip`](training.zip)), consisting of two folders:
-- **spam/**: Contains spam emails in plain text format.
-- **ham/**: Contains ham emails in plain text format.
+The dataset ([`training.zip`](training.zip)) has two folders of plain text files, with one email per file:
+- **spam/**: 12,956 spam emails
+- **ham/**: 12,331 legitimate ("ham") emails
 
-You can use this dataset to develop, train, and test your classifiers. When evaluating your solution, a new dataset—structured in the same way (with "spam" and "ham" folders)—will be used. Your models should generalize well to this unseen data.
+Much of the ham was sent or received by people at Enron (a large energy company) in the early 2000s, and the spam is from around the same time. Here are a few things to know before you start designing features:
 
-**Important Notes:**
-- You may split the provided data however you like (train/val/test)
-- You may augment the dataset with external spam datasets (must cite sources)
-- Be aware of potential class imbalance and handle it appropriately
-- Consider using stratified splitting to maintain class distributions
+- Somebody has already preprocessed the emails. The text is all lowercase (other than the word "Subject:" at the start of each email), and there are spaces around most of the punctuation marks.
+- There aren't any headers other than the subject line, so you can't tell who sent an email or which servers it passed through. (Some of the emails do have forwarded messages in them, though.)
+- 1,848 of the emails are exact copies of other emails in the dataset. Remove the duplicates *before* you split up your data. Otherwise some of your test emails will also be in your training data, and your scores will look better than they should.
+
+You may split the data however you like (e.g., train/validation/test), but always test on emails that you didn't use for training. Consider using stratified splits, so that each set has about the same proportion of spam. You may also add emails from other spam datasets, as long as you cite your sources. If you do, check whether the classes are still balanced, and handle any imbalance appropriately.
 
 ## Required Components
 
 ### Part 1: Multiple Classifier Implementations (40 points)
 
-You must implement and train **at least three** different classifiers:
+You'll train three classifiers (two traditional and one neural), and then build an ensemble that combines them.
 
 #### 1. Traditional ML Baseline (15 points)
-Implement **two** of the following with proper feature engineering:
+
+Implement **two** of these:
 - **Naive Bayes** with TF-IDF features
 - **Support Vector Machine (SVM)** with TF-IDF features
 - **Logistic Regression** with engineered features
 - **Random Forest** with custom feature extraction
 
-For traditional methods, you must:
-- Document your feature engineering choices (TF-IDF parameters, n-grams, custom features)
-- Explain preprocessing decisions (lowercasing, stemming, stop words, etc.)
-- Justify hyperparameter selections
+For each one, tell me what you chose and why:
+- Your features (e.g., TF-IDF parameters, n-grams, custom features)
+- Your preprocessing (e.g., stemming, or removing stop words)
+- Your hyperparameters. Compare at least some of the possible settings, rather than only using the defaults.
 
-**Example features to consider:**
+Some features to consider:
 - TF-IDF vectors (unigrams, bigrams, trigrams)
-- Custom features: email length, number of URLs, exclamation marks, ALL CAPS ratio
-- Domain-specific features: sender patterns, header information
-- Character-level features for obfuscated spam
+- Custom features, like the length of the email, or the number of URLs, exclamation marks, or dollar signs
+- Phrases that show up in a lot of spam (e.g., "click here" or "free money")
+- Character-level features, which can catch disguised words
 
 #### 2. Neural/Transformer-Based Model (15 points)
-Implement at least one neural approach:
-- **Fine-tuned BERT** (bert-base-uncased or distilbert-base-uncased)
-- **Fine-tuned DistilBERT** (recommended for faster training)
-- **RoBERTa** or other transformer variant
+
+Implement at least one of these:
+- **Fine-tuned DistilBERT** (I'd recommend this one, since it's faster to train)
+- **Fine-tuned BERT** (e.g., `bert-base-uncased`)
+- **RoBERTa** or another transformer variant
 - **Custom neural architecture** (LSTM/GRU with embeddings)
 
-For neural methods, you must:
-- Use appropriate pre-trained models and fine-tune on spam data
-- Document training procedures (learning rate, epochs, batch size)
-- Handle sequence length appropriately (truncation/padding)
-- Monitor for overfitting (training vs. validation curves)
+If you're using a pre-trained model, you'll need to fine-tune it on this dataset (using it "off the shelf" isn't enough). In your notebook:
+- Report your learning rate, number of epochs, and batch size
+- Decide what to do about long emails (i.e., how to truncate or pad them), and explain your choice
+- Check for overfitting by keeping track of both the training and validation loss. Curves are nice for this, but a table of numbers is fine too.
 
 #### 3. Ensemble Method (10 points)
-Create an ensemble that combines predictions from your best models:
-- **Voting ensemble** (majority vote or weighted average)
-- **Stacking** (meta-classifier on top of base models)
-- **Boosting** (if using multiple traditional classifiers)
 
-Document your ensemble strategy and show whether it improves over individual models.
+Combine the predictions of your three classifiers. For example, you could use:
+- **Voting** (a majority vote or weighted average)
+- **Stacking** (training another classifier on the outputs of your models)
+- **Boosting** (if you're using multiple traditional classifiers)
+
+Describe your strategy. Then run the ensemble and each of the individual models on the same emails, and compare how they do. If the ensemble doesn't come out on top, that's OK! Your individual models will probably be so good that there isn't much left to improve.
 
 ### Part 2: Comprehensive Evaluation (25 points)
 
-For each classifier, you must report:
+Report all of the following for each classifier (including the ensemble).
 
 #### Quantitative Metrics (15 points)
-- **Accuracy**: Overall correctness
-- **Precision**: Of emails classified as spam, how many are actually spam?
-- **Recall**: Of actual spam emails, how many did you catch?
-- **F1 Score**: Harmonic mean of precision and recall
-- **AUC-ROC**: Area under the receiver operating characteristic curve
-- **Confusion Matrix**: Visualize true positives, false positives, true negatives, false negatives
 
-**Create a comparison table** showing all metrics for all classifiers.
+- **Accuracy**: How many emails did it classify correctly?
+- **Precision**: Of the emails it called spam, how many really are?
+- **Recall**: Of the actual spam, how much did it catch?
+- **F1 Score**: The harmonic mean of precision and recall
+- **AUC-ROC**: The area under the receiver operating characteristic curve
+- **Confusion Matrix**: A figure showing the true positives, false positives, true negatives, and false negatives
+
+Put all of the metrics for all of your classifiers into **one comparison table**. Also include a figure with their ROC curves.
 
 #### Computational Efficiency (5 points)
-For each model, measure and report:
-- **Training time**: How long to train on the full dataset?
-- **Inference time**: Average time to classify a single email
-- **Model size**: Memory footprint of saved model
-- **Throughput**: Emails classified per second
 
-This helps understand deployment trade-offs.
+- **Training time**: How long did it take to train on your full training set?
+- **Inference time**: On average, how long does it take to classify one email?
+- **Model size**: How much memory does the saved model take up?
+- **Throughput**: How many emails can it classify per second?
+
+What are you trading off when you choose one model over another?
 
 #### Statistical Significance (5 points)
-- Use **cross-validation** (at least 5-fold) to get confidence intervals
-- Perform **statistical tests** to determine if one model significantly outperforms another
-- Report means and standard deviations across folds
+
+- Use **cross-validation** (at least 5-fold) to see how much each model's performance varies. Report the means, standard deviations, and confidence intervals across folds.
+- Use **statistical tests** to find out whether one model reliably does better than another
+
+Cross-validating a neural model means training it five times, which can take a while. If you'd rather cross-validate only your traditional models, that's OK too, as long as you explain why.
 
 ### Part 3: Error Analysis (20 points)
 
-This is where you demonstrate deep understanding:
-
 #### Systematic Error Categorization (10 points)
-1. **Identify failure cases**: Find at least 20 misclassified emails (10 false positives, 10 false negatives)
-2. **Categorize errors**: Group them into patterns:
-   - False Positives: Legitimate emails classified as spam (e.g., promotional emails, newsletters)
-   - False Negatives: Spam that slipped through (e.g., sophisticated phishing, image-based spam)
-3. **Analyze patterns**: What do misclassified emails have in common?
-   - Vocabulary overlap between spam and ham
+
+1. **Find some mistakes**: Read through at least 20 misclassified emails (10 false positives and 10 false negatives). If your models made fewer mistakes than that, just look at all of them. Show me the relevant part of each email, rather than printing the whole thing (some of them are very long!).
+2. **Categorize them**: Sort the mistakes into patterns. For example:
+   - False positives (ham that was classified as spam) might include promotional emails or newsletters
+   - False negatives (spam that slipped through) might include sophisticated phishing
+3. **Look for what they have in common**, e.g.:
+   - Words that show up in both spam and ham
    - Short emails with little context
-   - Emails with unusual formatting
-   - Multilingual content
+   - Unusual formatting
+   - Text that isn't in English
 
 #### Comparative Error Analysis (5 points)
+
 - Do different models make different mistakes?
-- Are neural models better at certain types of spam vs. traditional models?
-- Where does the ensemble help most?
+- Are neural models better than traditional ones at catching certain types of spam?
+- Where does the ensemble help the most (if it helps)?
 
 #### Feature Importance Analysis (5 points)
-- For traditional models: What features are most predictive? (Use feature coefficients or SHAP values)
-- For neural models: Use attention visualization or probing classifiers
-- What words/patterns are most strongly associated with spam vs. ham?
+
+- For your traditional models, which features matter most? (Use the feature coefficients or SHAP values.)
+- For your neural model, use attention visualization or probing classifiers
+- Which words and patterns are most strongly associated with spam? What about ham?
 
 ### Part 4: Adversarial Testing (10 points)
 
-Test the robustness of your classifiers:
-
 #### Create Adversarial Examples (5 points)
-Manually craft at least **5 emails** that:
-- Should be classified as spam but try to evade detection
-- Use techniques spammers actually use: character substitution (V1agra), adding legitimate text, etc.
 
-Test these on all your classifiers. Which models are most robust?
+Write at least **5 emails** of your own that should be classified as spam, but that try to avoid getting caught. Use techniques that real spammers use (e.g., swapping characters, as in "V1agra", or adding legitimate text). Test them on all of your classifiers. Which models hold up best?
 
 #### Robustness Analysis (5 points)
-Test your classifier against:
-- **Typos and misspellings**: Add random character swaps
-- **Case variations**: Change capitalization randomly
-- **Synonym replacement**: Replace words with synonyms
-- **Content injection**: Add benign text to spam emails
 
-How much does performance degrade? Which models are most robust?
+Next, take some emails from your test set and change them in each of these ways:
+- **Typos and misspellings**: Swap random characters
+- **Case variations**: Change the capitalization randomly
+- **Synonym replacement**: Replace some of the words with synonyms
+- **Content injection**: Add harmless text to spam emails
+
+How much does each model's performance drop? Which one holds up best?
+
+You might find that changing the case does nothing at all. The emails are already lowercase, and many models (e.g., `distilbert-base-uncased`, and anything that uses scikit-learn's default TF-IDF settings) convert their inputs to lowercase before they do anything else. If that's what happens with yours, just tell me why.
 
 ### Part 5: Real-World Considerations (5 points)
 
-Discuss the following:
-
 #### Class Imbalance (2 points)
-- How did you handle class imbalance in training?
-- What happens if spam/ham ratio changes in production?
-- Should you use sampling techniques (SMOTE, undersampling)?
+
+- How did you handle class imbalance in training? (The classes in this dataset are close to balanced, so your answer might be that you didn't need to.)
+- What would happen if the mix of spam and ham changed once your classifier was in use?
+- Should you use sampling techniques (e.g., SMOTE or undersampling)?
 
 #### Deployment Scenarios (3 points)
-Given different constraints, which model would you choose?
-- **Mobile email app**: Needs fast inference, small model size
-- **Email server**: Can use larger models, needs high throughput
-- **Maximum accuracy**: No constraints, best possible performance
 
-Justify your recommendations with evidence from your experiments.
+Which model would you choose for each of these, and why? Use evidence from your own experiments.
+- **Mobile email app**: Needs to be small and fast
+- **Email server**: Can use larger models, but needs to handle lots of emails per second
+- **Maximum accuracy**: No constraints, best possible performance
 
 ## Deliverables
 
-Submit a **single Jupyter notebook** that includes:
+You'll turn in one notebook, which should include all of your code (for training, evaluation, and analysis) and your explanations. You can organize your notebook however you'd like, but here's what I'll be looking for:
 
-### 1. Code Implementation
-- All classifier implementations with clear documentation
-- Training and evaluation code
-- Utility functions for metrics, visualization, etc.
-- Must run in a clean Google Colab instance without errors
+1. **Introduction and setup**: An overview of your approach (including the main decisions you made), loading the data, and some exploratory analysis
+2. **Data preprocessing**: Your train/validation/test split, any text cleaning, and your feature engineering
+3. **Models**: For each classifier, describe its architecture and features, how you chose its hyperparameters, and how you trained it
+4. **Evaluation**: Your comparison table, figures (confusion matrices, ROC curves, training curves), and statistical tests
+5. **Error analysis**: Your categories, some specific examples with explanations, which features matter, and what makes spam difficult to detect
+6. **Adversarial testing**: The emails you wrote, your robustness tests, and what they say about your models' weaknesses
+7. **Discussion**: What did you learn about spam classification? Which approach worked best, and why? What are the trade-offs between your models? Which would you recommend for each scenario? What are the limitations of your approach?
+8. **Reflection**: What was challenging? What surprised you? What would you do differently if you had more time or resources?
+9. **References**: Any papers, datasets, code, or other resources that you used
+10. **AI disclaimer**: What you did versus what AI did, and who you worked with
 
-### 2. Markdown Documentation
-Your notebook must include well-written markdown sections:
+### Notebook Requirements
 
-#### Introduction
-- Overview of your approach
-- High-level architecture decisions
-
-#### Methods
-For each classifier:
-- Architecture description
-- Feature engineering choices
-- Hyperparameter selection process
-- Training procedure
-
-#### Results
-- Comparison table of all metrics
-- Visualizations (confusion matrices, ROC curves, training curves)
-- Statistical significance tests
-
-#### Error Analysis
-- Categorization of failure cases
-- Specific examples with explanations
-- Insights about what makes spam detection difficult
-
-#### Adversarial Testing
-- Description of adversarial examples you created
-- Results of robustness tests
-- Analysis of model vulnerabilities
-
-#### Discussion
-- What did you learn about spam classification?
-- Which approach worked best and why?
-- Trade-offs between different models
-- Recommendations for deployment scenarios
-- Limitations of your approach
-
-#### Reflection
-- What was challenging about this assignment?
-- What would you do differently with more time/resources?
-- What surprised you about the results?
-
-### 3. Code Quality
-- Clean, readable code with meaningful variable names
-- Comments explaining non-obvious logic
-- Modular functions (not one giant cell)
-- Reproducible results (set random seeds)
+- It should run from top to bottom without errors in a clean Google Colab session, in under 60 minutes. (Using DistilBERT rather than BERT-base will help with this.)
+- It should download any data and models that it needs, rather than assuming that the files are already there
+- Set your random seeds (e.g., `np.random.seed(42)`), so that your results are reproducible. Training on a GPU can still give you slightly different numbers each time, so after your final "Run all", check that what you wrote still matches your results.
+- Split your code into functions with clear names (rather than one giant cell), and add comments wherever the logic isn't obvious
+- Use a header for each section, and explain what you're doing before each chunk of code
+- Give your figures titles and labels, and save them as ordinary pictures (e.g., using matplotlib). Interactive figures (e.g., from plotly) won't show up when I look at your work.
 
 ## Grading Rubric (100 points total)
 
 If you meet all of the requirements, you'll earn a solid "B." To move into (potential) "A" territory, you'll need to go above and beyond, or go especially deep into one or more parts of the assignment. If you're not sure what that might look like, please ask me!
 
-Your assignment will be graded according to the following breakdown:
-
-Clear code, writing, and figures count as part of each section below (rather than being scored separately).
+Clear code, writing, and figures count as part of each section below (rather than being scored separately). The [syllabus](https://context-lab.com/llm-course/syllabus/) explains how the rest of the grading process works.
 
 ### Technical Implementation (40 points)
 - **Traditional ML Models (15 points)**
-  - Two different traditional ML classifiers properly implemented (8 pts)
-  - Proper feature engineering documented and justified (4 pts)
-  - Appropriate hyperparameter tuning demonstrated (3 pts)
+  - Two different traditional classifiers, implemented properly (8 pts)
+  - Features that you've documented and justified (4 pts)
+  - Appropriate hyperparameter tuning (3 pts)
 
 - **Neural/Transformer Model (15 points)**
-  - Correct implementation of fine-tuned transformer or neural model (8 pts)
-  - Proper training procedure with validation monitoring (4 pts)
+  - A fine-tuned transformer or neural model, implemented correctly (8 pts)
+  - A proper training procedure, where you monitor the validation loss (4 pts)
   - Handling of sequence length and preprocessing (3 pts)
 
 - **Ensemble Method (10 points)**
-  - Ensemble combines multiple models appropriately (5 pts)
-  - Improvement over individual models demonstrated (5 pts)
+  - An ensemble that combines your models appropriately (5 pts)
+  - A comparison with the individual models on the same emails (5 pts)
 
 ### Evaluation and Analysis (45 points)
 - **Quantitative Metrics (15 points)**
-  - All required metrics computed correctly (5 pts)
-  - Clear comparison table across all models (5 pts)
+  - All of the required metrics, computed correctly (5 pts)
+  - A clear comparison table that covers all of your models (5 pts)
   - Proper visualizations (confusion matrices, ROC curves) (5 pts)
 
 - **Computational Efficiency (5 points)**
-  - Training time, inference time, and model size measured (3 pts)
-  - Trade-offs discussed appropriately (2 pts)
+  - Training time, inference time, throughput, and model size (3 pts)
+  - A discussion of the trade-offs (2 pts)
 
 - **Statistical Rigor (5 points)**
-  - Cross-validation performed correctly (3 pts)
+  - Cross-validation, performed correctly (3 pts)
   - Statistical significance testing (2 pts)
 
 - **Error Analysis (20 points)**
-  - Systematic categorization of at least 20 failure cases (8 pts)
-  - Insightful patterns identified in errors (6 pts)
-  - Comparative analysis across models (3 pts)
+  - At least 20 mistakes, sorted into categories (8 pts)
+  - Patterns that you found in the mistakes (6 pts)
+  - A comparison of the mistakes that different models make (3 pts)
   - Feature importance analysis (3 pts)
 
 ### Adversarial Testing and Robustness (10 points)
-- Creation of meaningful adversarial examples (5 pts)
-- Robustness testing across perturbations (3 pts)
-- Thoughtful analysis of vulnerabilities (2 pts)
+- Your adversarial emails (5 pts)
+- Robustness tests, using all four types of changes (3 pts)
+- Your analysis of your models' weaknesses (2 pts)
 
 ### Real-World Considerations (5 points)
-- Discussion of class imbalance handling (2 pts)
-- Deployment scenario recommendations with justification (3 pts)
+- Discussion of class imbalance (2 pts)
+- Recommendations for each deployment scenario, with your reasons (3 pts)
 
 ### Bonus Points (+1 point each, up to +5)
 - **Exceptionally thorough analysis** that goes beyond requirements
@@ -297,172 +263,107 @@ Clear code, writing, and figures count as part of each section below (rather tha
 - **Deployment-ready code** with API endpoint or containerization
 - **Interactive demo** or visualization tool
 
-Note: Maximum score is capped at 105/100.
+For one of these to count, it has to work, and you need to explain it. The maximum score is 105/100.
 
 ## Evaluation Metrics
 
-While your grade is based on the rubric above, your model's performance will also be tested on a held-out dataset. This serves as a sanity check—if your models perform poorly (e.g., below 0.85 AUC), you may lose points even if other components are complete.
+I won't re-run your code for this assignment. Instead, I'll use the results and figures that are saved in your notebook, so please make sure that your outputs are there when you turn it in!
 
-**Expected Performance Benchmarks:**
-- **Minimum acceptable**: AUC > 0.85 on held-out data
-- **Good performance**: AUC > 0.92 on held-out data
-- **Excellent performance**: AUC > 0.96 on held-out data
+I'll look at the best AUC you got on your own test set. Here's roughly what the numbers mean:
+- **Minimum acceptable**: AUC > 0.85
+- **Good performance**: AUC > 0.92
+- **Excellent performance**: AUC > 0.96
 
-The following code can be used to evaluate your classifiers during development:
+If your best AUC is below 0.85, none of the three pieces of Part 1 can earn a "B" (even if everything else is there). At some point I'd like to test your classifiers on emails that you haven't seen. That test isn't ready yet, so for now I'll go by your own test set.
+
+### Checking Your Work on Other Emails (Optional)
+
+If you'd like to see how well one of your classifiers does on emails from somewhere else, you can use the function below. You'll need a zip file with "spam" and "ham" folders in it (e.g., made from one of the [other datasets](#datasets-optional-augmentation)). Don't use `training.zip` for this, since your classifier was trained on some of those emails. Some of the same emails might show up in the other datasets too, so check for those and take them out first. You'll also need to write a function called `classify_email` that takes the text of one email, and returns the probability that it's spam. (It can return 1 for spam and 0 for ham instead, but then the AUC won't be comparable to the one in your table.)
 
 ```python
-import os
 import zipfile
-import shutil
+import tempfile
 from pathlib import Path
 from sklearn.metrics import roc_auc_score
 
-def evaluate_on_zip(zip_path: str, classify_email_fn) -> float:
+def evaluate_on_zip(zip_path, classify_email_fn):
     """
-    Evaluate a classifier's performance on a dataset contained in a zip archive.
+    Compute a classifier's AUC on a zip archive with "spam" and "ham" folders.
 
     Parameters:
-    zip_path (str): Path to the zip archive containing "spam" and "ham" folders.
-    classify_email_fn (function): A function handle to classify_email(email_text: str) -> int.
+    zip_path (str): Path to the zip archive.
+    classify_email_fn (function): Takes the text of one email, and returns the
+        probability that it's spam (or 1 for spam and 0 for ham).
 
     Returns:
-    float: The AUC (Area Under the Curve) score of the classifier.
+    float: The AUC (Area Under the Curve) of the classifier.
     """
-    # Step 1: Set up paths and directories
-    dataset_dir = Path(zip_path).with_suffix('')  # Create a directory name based on the zip name (without .zip)
-    temp_extracted = False  # Track if we extracted the zip (for cleanup)
-
-    # Step 2: Check if the dataset is already extracted
-    if not dataset_dir.exists():
-        print(f"Extracting {zip_path}...")
+    labels, scores = [], []
+    with tempfile.TemporaryDirectory() as folder:
         with zipfile.ZipFile(zip_path, 'r') as zip_ref:
-            zip_ref.extractall(dataset_dir)
-        temp_extracted = True  # Mark that we extracted files
+            zip_ref.extractall(folder)
 
-    # The spam and ham folders may sit inside another folder in the archive
-    data_root = next(dataset_dir.rglob("spam")).parent
+        # The spam and ham folders may sit inside another folder in the archive
+        data_root = next(Path(folder).rglob("spam")).parent
 
-    # Step 3: Prepare to collect the data
-    emails = []
-    labels = []
+        for name, label in [("spam", 1), ("ham", 0)]:
+            for file_path in (data_root / name).iterdir():
+                if file_path.is_file():
+                    text = file_path.read_text(encoding='utf-8', errors='ignore')
+                    scores.append(classify_email_fn(text))
+                    labels.append(label)
 
-    # Traverse the spam folder
-    spam_folder = data_root / "spam"
-    for file_path in spam_folder.iterdir():
-        if file_path.is_file():
-            with open(file_path, 'r', encoding='utf-8', errors='ignore') as file:
-                email_text = file.read()
-                emails.append(email_text)
-                labels.append(1)  # Spam is labeled as 1
+    return roc_auc_score(labels, scores)
 
-    # Traverse the ham folder
-    ham_folder = data_root / "ham"
-    for file_path in ham_folder.iterdir():
-        if file_path.is_file():
-            with open(file_path, 'r', encoding='utf-8', errors='ignore') as file:
-                email_text = file.read()
-                emails.append(email_text)
-                labels.append(0)  # Ham is labeled as 0
-
-    # Step 4: Classify all emails
-    predictions = [classify_email_fn(email) for email in emails]
-
-    # Step 5: Calculate AUC score
-    auc_score = roc_auc_score(labels, predictions)
-
-    # Step 6: Clean up if necessary
-    if temp_extracted:
-        print(f"Cleaning up extracted files from {dataset_dir}...")
-        shutil.rmtree(dataset_dir)
-
-    return auc_score
-```
-
-You can call this function in your notebook to evaluate individual models during development:
-```python
-auc_score = evaluate_on_zip('training.zip', classify_email)
-print(f"Model AUC Score: {auc_score:.4f}")
+auc_score = evaluate_on_zip('other_emails.zip', classify_email)
+print(f"AUC: {auc_score:.4f}")
 ```
 
 ## Tips for Success
 
-### Complete Within 1 Week: Suggested Daily Schedule
-While this assignment is comprehensive in scope, it's designed to be completable in **7 days**. Here's a suggested timeline (students can use GenAI to accelerate implementation):
+### Suggested Schedule
 
-- **Day 1: Setup & Data Exploration** - Extract data, perform EDA, create train/val/test splits
-- **Day 2: Traditional ML Models** - Implement two traditional ML classifiers with feature engineering (use GenAI to accelerate TF-IDF/feature pipeline code)
-- **Day 3: Neural Model** - Fine-tune transformer (DistilBERT recommended for speed), monitor training
-- **Day 4: Evaluation & Metrics** - Compute all metrics, generate comparison tables and visualizations
-- **Day 5: Error Analysis** - Identify and categorize 20+ failure cases, analyze patterns and feature importance
-- **Day 6: Adversarial Testing & Real-World Considerations** - Create adversarial examples, test robustness, discuss class imbalance and deployment scenarios
-- **Day 7: Documentation & Polish** - Write markdown sections, verify code runs cleanly, final review
+Here's one way to break up the work:
 
-**Key to Success:** Use GenAI coding assistants to accelerate boilerplate code and feature engineering, but invest your time in understanding results, analyzing errors, and writing insightful analysis.
+- **Day 1**: Load and explore the data, remove the duplicates, and split it up
+- **Day 2**: Build your two traditional classifiers
+- **Day 3**: Fine-tune your neural model
+- **Day 4**: Build your ensemble, compute your metrics, and make your tables and figures
+- **Day 5**: Read through the mistakes, and look at which features matter
+- **Day 6**: Run your adversarial tests, and write about the real-world considerations
+- **Day 7**: Finish your write-up, check that your notebook runs cleanly, and turn it in
 
-### Use Version Control
-- Save different model versions as you experiment.
-- Track what worked and what didn't in your notebook.
-- Use meaningful names for models and experiments.
+### Using AI
 
-### Leverage GenAI Tools Effectively (Critical for 1-Week Timeline)
-Since this assignment is designed to be completed in 7 days, **using AI coding assistants is essential** to accelerate implementation while you focus on the analytical components:
+You can (and should!) use AI to help you write code for this assignment. Loading the data, training the models, and making figures all take a fair amount of code, and AI can usually write it (and help you debug it) much faster than you or I could.
 
-**DO use GenAI for:**
-- **Boilerplate code**: Data loading, train/test splits, metric computation
-- **Feature engineering pipelines**: TF-IDF setup, feature extraction utilities
-- **Model scaffolding**: Training loops, validation monitoring, hyperparameter grids
-- **Visualization code**: Confusion matrices, ROC curves, comparison tables
-- **Debugging**: Finding issues in data processing or model output shape mismatches
+What I'm asking you to do yourself is the thinking: decide which models and features to try, read through the misclassified emails, and work out what your results mean. The written explanations of your methods and findings should be yours, too. If AI does those parts for you, then you won't get much out of this assignment.
 
-**DON'T use GenAI as a shortcut for:**
-- **Understanding results**: Always interpret what your models are doing
-- **Error analysis**: Manually examine misclassified examples and identify patterns
-- **Design decisions**: Think critically about which models/features to try and why
-- **Documentation**: Write your own explanations of methodology and findings
+### Feature Engineering
 
-**Workflow:** Generate code scaffolds with GenAI, then spend your time on data exploration, result interpretation, error categorization, and insightful analysis. The best submissions show deep understanding of the *why*, not just the *how*.
+TF-IDF has a lot of settings to play with (e.g., the range of n-grams, the maximum number of features, or the minimum and maximum document frequency). See what happens when you change them! If you're designing custom features, it helps to read some of the spam first, and to check that each feature actually varies in this dataset. (For example, counting words in ALL CAPS won't do anything, since there aren't any.)
 
-The goal is to learn ML concepts deeply while shipping a complete, well-analyzed project in 7 days.
+### Overfitting
 
-### Feature Engineering Matters
-For traditional ML models:
-- Don't just use default TF-IDF—experiment with n-gram ranges, max features, min/max document frequency.
-- Create custom features based on spam characteristics (URLs, special characters, etc.).
-- Consider domain-specific patterns (e.g., "Click here", "Free money", etc.).
-
-### Monitor for Overfitting
-- Always use a validation set separate from your training data.
-- Plot training vs. validation curves for neural models.
-- Use cross-validation for traditional models.
-- If training accuracy >> validation accuracy, you're overfitting.
+Use a validation set that's separate from your training data, and choose your settings using the validation set (not the test set). If your training accuracy is much higher than your validation accuracy, you're overfitting.
 
 ### Debugging Poor Performance
-If your models aren't performing well:
-1. **Check data quality**: Are there mislabeled examples?
-2. **Verify preprocessing**: Are you handling special characters, URLs correctly?
-3. **Inspect predictions**: Look at specific examples where the model fails.
-4. **Try simpler models first**: Debug Naive Bayes before attempting BERT.
-5. **Check class balance**: Are you predicting only the majority class?
 
-### Make Comparisons Fair
-- Use the same train/validation/test split for all models.
-- Report all metrics (not just the best one).
-- Don't cherry-pick results.
+If one of your models isn't doing well, get a simple model working first (e.g., Naive Bayes, before you try BERT), and then look at some specific emails that it got wrong. Are any of them mislabeled? Is your preprocessing doing something strange to URLs or special characters? Is your model predicting the same class for everything?
 
-### Document Everything
-- Future you (and the grader) will thank you for clear documentation.
-- Explain why you made each decision, not just what you did.
-- Include negative results—what didn't work and why?
+### Making Fair Comparisons
+
+All of your models should use the same train/validation/test split, and you should report every metric (even the ones that don't look so good!). As you try things out, save each version of your model with a name that you'll recognize later, and jot down what you changed. I'm also interested in what *didn't* work, and why you think it didn't.
 
 ## Resources
 
 ### Spam Detection Research
-- [A Plan for Spam](https://paulgraham.com/spam.html) - Paul Graham's foundational essay on Bayesian spam filtering
-- [A Bayesian Approach to Filtering Junk E-Mail](https://cdn.aaai.org/Workshops/1998/WS-98-05/WS98-05-009.pdf) - Sahami et al., seminal academic paper (AAAI 1998)
-- [Machine Learning for E-mail Spam Filtering: Review, Techniques and Trends](https://arxiv.org/abs/1606.01042) - Comprehensive survey
+- [A Plan for Spam](https://paulgraham.com/spam.html) - Paul Graham's essay on Bayesian spam filtering
+- [A Bayesian Approach to Filtering Junk E-Mail](https://cdn.aaai.org/Workshops/1998/WS-98-05/WS98-05-009.pdf) - Sahami et al. (AAAI 1998)
+- [Machine Learning for E-mail Spam Filtering: Review, Techniques and Trends](https://arxiv.org/abs/1606.01042) - A survey of the field
 
 ### Transformer Fine-Tuning
-- [Hugging Face Transformers Documentation](https://huggingface.co/docs/transformers) - Essential for BERT/DistilBERT
+- [Hugging Face Transformers Documentation](https://huggingface.co/docs/transformers) - You'll need this for BERT/DistilBERT
 - [Fine-tuning BERT for Text Classification](https://huggingface.co/docs/transformers/tasks/sequence_classification)
 - [DistilBERT Paper](https://arxiv.org/abs/1910.01108) - Lighter, faster BERT variant
 
@@ -472,7 +373,7 @@ If your models aren't performing well:
 - [Confusion Matrix Guide](https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix)
 
 ### Adversarial Robustness
-- [TextFooler: Is BERT Really Robust?](https://arxiv.org/abs/1907.11932) - Strong baseline for NLP adversarial attacks (AAAI 2020)
+- [TextFooler: Is BERT Really Robust?](https://arxiv.org/abs/1907.11932) - A way of generating adversarial text (AAAI 2020)
 - [TextAttack: Framework for Adversarial Attacks](https://github.com/QData/TextAttack)
 
 ### Handling Imbalanced Data
@@ -492,162 +393,70 @@ If your models aren't performing well:
 - [Enron Email Dataset](https://www.cs.cmu.edu/~enron/)
 - [SMS Spam Collection](https://www.kaggle.com/datasets/uciml/sms-spam-collection-dataset)
 
-If you use external datasets, you must cite them clearly in your notebook.
+If you use any of these, please cite them in your notebook.
 
-## Submission Guidelines
+## Submission
 
 ### Getting Your Repository
 
 I'll make a private repository for you for this assignment, and GitHub will email you an invitation. You'll need to accept the invitation before you can see your repository (or push anything to it). If you can't find the email, try checking your spam folder. Invitations run out after a week, so if yours stops working, please let me know and I'll send you another one.
 
-1. **Accept the invitation**: Use the link in the email from GitHub
-   - Template repository (your private version will be based on this template): [github.com/ContextLab/spam-classifier-llm-course](https://github.com/ContextLab/spam-classifier-llm-course)
+Your repository will be called `ContextLab/spam-classifier-llm-course-YOUR_USERNAME`, and it starts out as a copy of [this template](https://github.com/ContextLab/spam-classifier-llm-course).
 
-2. **Clone your repository**: 
-   ```bash
-   git clone https://github.com/ContextLab/spam-classifier-llm-course-YOUR_USERNAME.git
-   ```
+### Turning In Your Notebook
 
-3. **Complete your work**: 
-   - Work in Google Colab, Jupyter, or your preferred environment
-   - Save your notebook to the repository
+Your repository already has a notebook in it, called `Assignment2_SPAM_Classifier.ipynb`. That's the file you'll fill in and turn in. Please keep its name (and turn in just the one notebook), so that I know which file to grade!
 
-4. **Commit and push your changes (if working locally)**:
-   ```bash
-   git add .
-   git commit -m "Complete SPAM classifier assignment"
-   git push
-   ```
+**If you're working in Google Colab** (this is what I'd recommend):
 
-5. **Verify submission**: Check that your latest commit appears in your GitHub repository before the deadline
+1. Go to your repository on GitHub and click on `Assignment2_SPAM_Classifier.ipynb`. Then click the "Open in Colab" badge at the top.
+2. Click **Copy to Drive** (at the top of the page). The badge opens the class template, which you can't save changes to, so do this *before* you start working.
+3. Work on your copy. When you're ready to turn it in, choose **Runtime > Run all**, and make sure that everything runs without any errors.
+4. Choose **File > Save a copy in GitHub**. Select your repository and the `main` branch, change the file path to `Assignment2_SPAM_Classifier.ipynb` (Colab adds "Copy_of_" to the beginning), and click **OK**.
 
-**Deadline**: February 1, 2027 at 11:59 PM EST
+The first time you do this, Colab will ask to connect to your GitHub account. If your repository isn't in the list, open Colab's settings (the gear icon), click **GitHub**, and check "Access private repositories and organizations".
 
-### What to Submit
-Submit **one Jupyter notebook** (.ipynb file) in your private repository.
+**If you're working on your own computer**, clone your repository, work on the notebook there, and then push it:
 
-### Notebook Requirements
-Your notebook must:
-1. **Run from top to bottom without errors** in a clean Google Colab environment
-2. **Include all necessary code** for training, evaluation, and analysis
-3. **Download any required data/models** within the notebook (don't assume files are present)
-4. **Set random seeds** for reproducibility (e.g., `np.random.seed(42)`)
-5. **Have a reasonable runtime**: Full execution should complete in under 60 minutes on Colab (use DistilBERT instead of BERT-base to stay within this constraint)
-
-### Organization
-Structure your notebook with clear sections:
-```
-1. Introduction and Setup
-   - Import libraries
-   - Load data
-   - Exploratory data analysis
-
-2. Data Preprocessing
-   - Train/val/test split
-   - Text cleaning functions
-   - Feature engineering utilities
-
-3. Model Implementations
-   - Traditional ML models (separate subsections for each)
-   - Neural model (BERT/DistilBERT)
-   - Ensemble method
-
-4. Evaluation
-   - Metrics computation
-   - Comparison tables
-   - Visualizations
-   - Statistical tests
-
-5. Error Analysis
-   - Failure case examination
-   - Pattern identification
-   - Feature importance
-
-6. Adversarial Testing
-   - Adversarial examples
-   - Robustness tests
-
-7. Discussion and Conclusions
-   - Model comparison
-   - Real-world considerations
-   - Reflection
-
-8. References
-   - Papers cited
-   - Datasets used
-   - Resources consulted
+```bash
+git clone https://github.com/ContextLab/spam-classifier-llm-course-YOUR_USERNAME.git
+cd spam-classifier-llm-course-YOUR_USERNAME
+# ...work on Assignment2_SPAM_Classifier.ipynb, and save it with its outputs...
+git add Assignment2_SPAM_Classifier.ipynb
+git commit -m "Complete Assignment 2"
+git push
 ```
 
-### Formatting
-- Use **descriptive markdown headers** for each section
-- Include **explanatory text** before code cells
-- Add **inline comments** for complex code
-- Create **clear visualizations** with titles and labels
-- Use **tables** for metric comparisons
+If any of this is new to you, my [GitHub tutorial](https://github.com/ContextLab/llm-course/blob/main/admin/github-tutorial.md) goes through each step.
 
-### File Naming
-Name your file: `LastName_FirstName_Assignment2.ipynb`
-
-Example: `Smith_Jane_Assignment2.ipynb`
-
-### Pre-Submission Checklist
-Before submitting, verify:
-- [ ] Notebook runs completely in a fresh Colab instance
-- [ ] All required components are implemented (3+ models, evaluation, error analysis, adversarial testing)
-- [ ] All metrics are reported for all models
-- [ ] At least 20 error cases are analyzed
-- [ ] Markdown documentation is thorough and well-written
-- [ ] Code is clean and readable
-- [ ] Visualizations are clear and professional
-- [ ] Random seeds are set for reproducibility
-- [ ] Citations are included for external resources
-- [ ] File is named correctly
+**However you turned it in, please check that it worked.** Open your repository on [github.com](https://github.com) and click on your notebook. You should see your finished work there, including the outputs of your code. If you can't see it, then I can't either! You don't need to turn in anything on Canvas.
 
 ### Deadline
-**February 1, 2027 at 11:59 PM EST**
 
-Late submissions will be penalized according to the course late policy.
+This assignment is due on **February 1, 2027 at 11:59 PM EST**. I'll grade the last version you pushed before the deadline. Problem sets lose 10 points (out of 100) for each week late, rounded up to the nearest whole week. The [syllabus](https://context-lab.com/llm-course/syllabus/) has the details. Once you get your grade back, you can also revise your work and [ask for a regrade](https://github.com/ContextLab/llm-course/blob/main/admin/github-tutorial.md#asking-for-a-regrade) (once per problem set).
+
+### AI Disclaimer Statement
+
+Please fill in the "AI disclaimer" section at the end of your notebook. In a few sentences, tell me what you did versus what AI did. For example: *"I designed the experiments and wrote the discussion. Claude wrote the plotting code, which I tested and edited. I have reviewed everything in this submission."* If you didn't use AI, just say so.
+
+### Before You Submit
+
+Please check that your notebook:
+
+- Runs from top to bottom without errors in a fresh Colab session, and has its random seeds set
+- Has three classifiers and an ensemble, with every metric reported for each of them
+- Has the error analysis (with at least 20 mistakes) and both kinds of adversarial tests
+- Shows all of your results and figures
+- Explains what you did and why, and cites any outside resources that you used
+- Has a filled-in "AI disclaimer" section that also says who you worked with (if anyone)
 
 ## Academic Integrity
 
-While you are encouraged to use AI coding assistants and discuss concepts with peers:
-- **Your submission must be your own work**
-- **Understand every line of code** you submit
-- **Do not copy code** from other students or online sources without attribution
-- **Cite all external resources** (papers, datasets, significant code snippets)
-
-You may be asked to explain your implementation decisions in office hours or during grading. Make sure you can justify your choices.
+You're welcome to talk about ideas with your classmates and to use AI (see [above](#using-ai)), but your submission needs to be your own work. In particular:
+- Understand every line of code you submit. I might ask you to explain your choices in office hours, or while I'm grading.
+- Don't copy code from other students or from online sources without saying where it came from
+- Cite any papers, datasets, and significant code snippets that you use
 
 ## Getting Help
 
-If you're stuck:
-1. **Review the tips and resources** in this document
-2. **Ask specific questions** in office hours or on the course forum
-3. **Debug systematically**: Isolate the problem, test components individually
-4. **Start simple**: Get a basic version working before adding complexity
-
-Remember: The goal is to learn about text classification, evaluation, and error analysis. Don't get lost in trying to achieve the highest possible score—focus on understanding the concepts deeply.
-
-## Final Notes
-
-This assignment is designed to be challenging but achievable **within 1 week**. You're expected to:
-- Think critically about model selection and evaluation
-- Go beyond "does it work?" to "why does it work?"
-- Consider real-world deployment constraints
-- Demonstrate both technical skills and analytical thinking
-- **Use GenAI tools strategically** to manage time constraints without sacrificing rigor
-
-The best submissions will show:
-- Deep understanding of classification fundamentals
-- Thoughtful comparison across methods
-- Insightful error analysis
-- Professional code and documentation
-- Strategic use of GenAI to accelerate implementation while maintaining analytical depth
-
-**Remember:** The 7-day timeline is realistic because:
-1. GenAI can generate boilerplate code (training loops, metrics, visualizations)
-2. DistilBERT trains faster than BERT-base
-3. You can run many experiments in parallel on Colab's GPUs
-4. The most valuable insights come from *analysis*, not *implementation time*
-
-Good luck, and enjoy building your spam classifier in a week!
+If you get stuck, please ask me in office hours or post on Discord! It'll be easier to help if you've narrowed the problem down first (e.g., by testing one piece at a time), and if your question is specific. And try not to spend all of your time chasing the highest possible score. I'd much rather see that you understand what your classifiers are doing.
