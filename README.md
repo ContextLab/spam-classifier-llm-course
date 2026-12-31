@@ -401,7 +401,7 @@ You're encouraged to use ChatGPT, Claude, or Copilot to:
 
 You must:
 - Do the thinking yourself: decide which models and features to try, read through the misclassified emails, and work out what your results mean. If AI does those parts for you, you won't get much out of this assignment.
-- Write your own explanations of your methods and findings
+- Write your own explanations, analyses, and reflections, in your own words and without using AI
 - Understand every line of code you submit. I might ask you to explain your choices in office hours, or while I'm grading.
 - Tell me what AI did, in your [AI disclaimer](#ai-disclaimer-statement)
 
