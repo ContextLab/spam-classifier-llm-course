@@ -10,6 +10,7 @@ This is one student's repository for Assignment 2 of PSYC 51.17 (Models of Langu
 
 - `Assignment2_SPAM_Classifier.ipynb`: the notebook to fill in, and the only file that gets graded. Keep its name, and don't add a second notebook.
 - `training.zip`: the dataset (25,287 emails, in folders called `spam` and `ham`). The notebook extracts it into a folder called `training`.
+- `unseen_emails.zip`: 2,000 emails without labels, which are used to test the student's best classifier.
 - `README.md`: the assignment instructions
 - `.gitignore`: skips the extracted emails and trained models, which don't belong in the repository
 
@@ -30,6 +31,7 @@ AI can write code for this assignment. The student needs to do these parts thems
 ## Requirements that are easy to miss
 
 - Remove duplicate emails before splitting the data (1,848 of the emails are exact copies of others). Never test on emails that were used for training or for choosing settings.
+- Rank the emails in `unseen_emails.zip` with the best classifier, using the `print_unseen_ranks` function in the notebook, and keep the line that it prints. Those emails don't have labels. Don't look up the labels, and don't train on datasets with emails from Enron.
 - The emails are already lowercase and don't have headers (other than a subject line), so features based on capital letters or senders won't work.
 - Compare the ensemble with the individual models on the same test emails. It doesn't need to win.
 - Robustness tests need all four types of changes: typos, case, synonyms, and added text.

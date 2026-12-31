@@ -211,6 +211,7 @@ __marimo__/
 /data/
 /*.zip
 !/training.zip
+!/unseen_emails.zip
 
 # Trained models and training logs (GitHub refuses files over 100 MB)
 *.pt

@@ -43,6 +43,8 @@ Much of the ham was sent or received by people at Enron (a large energy company)
 - There aren't any headers other than the subject line, so you can't tell who sent an email or which servers it passed through. (Some of the emails do have forwarded messages in them, though.)
 - 1,848 of the emails are exact copies of other emails in the dataset. Remove the duplicates *before* you split up your data. Otherwise some of your test emails will also be in your training data, and your scores will look better than they should.
 
+There's also a second file, [`unseen_emails.zip`](unseen_emails.zip), with 2,000 emails that don't have labels. You'll [classify those](#classifying-the-unseen-emails) once your classifiers are working.
+
 You may split the data however you like (e.g., train/validation/test), but always test on emails that you didn't use for training. Consider using stratified splits, so that each set has about the same proportion of spam. You may also add emails from other spam datasets, as long as you cite your sources. If you do, check whether the classes are still balanced, and handle any imbalance appropriately.
 
 ## Required Components
@@ -106,6 +108,14 @@ Report all of the following for each classifier (including the ensemble).
 - **Confusion Matrix**: A figure showing the true positives, false positives, true negatives, and false negatives
 
 Put all of the metrics for all of your classifiers into **one comparison table**. Also include a figure with their ROC curves.
+
+#### Classifying the Unseen Emails
+
+I've held back 2,000 emails, so that we can see how your best classifier does on emails that neither of us used to build it. They're in [`unseen_emails.zip`](unseen_emails.zip), and none of them are in `training.zip`. I haven't told you which ones are spam!
+
+Choose the classifier that you think is best (based on your own tests), and use it to give each unseen email a score. Higher scores should mean that the email is more likely to be spam. Then pass your scores to the `print_unseen_ranks` function in your notebook. It prints a long line of numbers, which I'll use to work out your AUC. Please leave that line in your saved notebook.
+
+You'll see your AUC when you get your grade back. Before then, tell me how well you expect to do, and why.
 
 #### Computational Efficiency (5 points)
 
@@ -296,55 +306,12 @@ For one of these to count, it has to work, and you need to explain it. The maxim
 
 I won't re-run your code for this assignment. Instead, I'll use the results and figures that are saved in your notebook, so please make sure that your outputs are there when you turn it in!
 
-I'll look at the best AUC you got on your own test set. Here's roughly what the numbers mean:
+I'll also use the ranks that you print for the [unseen emails](#classifying-the-unseen-emails) to work out your best classifier's AUC. Here's roughly what the numbers mean:
 - **Minimum acceptable**: AUC > 0.85
 - **Good performance**: AUC > 0.92
 - **Excellent performance**: AUC > 0.96
 
-If your best AUC is below 0.85, none of the three pieces of Part 1 can earn a "B" (even if everything else is there). At some point I'd like to test your classifiers on emails that you haven't seen. That test isn't ready yet, so for now I'll go by your own test set.
-
-### Checking Your Work on Other Emails (Optional)
-
-If you'd like to see how well one of your classifiers does on emails from somewhere else, you can use the function below. You'll need a zip file with "spam" and "ham" folders in it (e.g., made from one of the [other datasets](#datasets-optional-augmentation)). Don't use `training.zip` for this, since your classifier was trained on some of those emails. Some of the same emails might show up in the other datasets too, so check for those and take them out first. You'll also need to write a function called `classify_email` that takes the text of one email, and returns the probability that it's spam. (It can return 1 for spam and 0 for ham instead, but then the AUC won't be comparable to the one in your table.)
-
-```python
-import zipfile
-import tempfile
-from pathlib import Path
-from sklearn.metrics import roc_auc_score
-
-def evaluate_on_zip(zip_path, classify_email_fn):
-    """
-    Compute a classifier's AUC on a zip archive with "spam" and "ham" folders.
-
-    Parameters:
-    zip_path (str): Path to the zip archive.
-    classify_email_fn (function): Takes the text of one email, and returns the
-        probability that it's spam (or 1 for spam and 0 for ham).
-
-    Returns:
-    float: The AUC (Area Under the Curve) of the classifier.
-    """
-    labels, scores = [], []
-    with tempfile.TemporaryDirectory() as folder:
-        with zipfile.ZipFile(zip_path, 'r') as zip_ref:
-            zip_ref.extractall(folder)
-
-        # The spam and ham folders may sit inside another folder in the archive
-        data_root = next(Path(folder).rglob("spam")).parent
-
-        for name, label in [("spam", 1), ("ham", 0)]:
-            for file_path in (data_root / name).iterdir():
-                if file_path.is_file():
-                    text = file_path.read_text(encoding='utf-8', errors='ignore')
-                    scores.append(classify_email_fn(text))
-                    labels.append(label)
-
-    return roc_auc_score(labels, scores)
-
-auc_score = evaluate_on_zip('other_emails.zip', classify_email)
-print(f"AUC: {auc_score:.4f}")
-```
+If your AUC on the unseen emails is below 0.85, none of the three pieces of Part 1 can earn a "B" (even if everything else is there). The same is true if your ranks are missing.
 
 ## Tips for Success
 
@@ -417,10 +384,9 @@ All of your models should use the same train/validation/test split, and you shou
 
 ### Datasets (Optional Augmentation)
 - [SpamAssassin Public Corpus](https://spamassassin.apache.org/old/publiccorpus/)
-- [Enron Email Dataset](https://www.cs.cmu.edu/~enron/)
 - [SMS Spam Collection](https://www.kaggle.com/datasets/uciml/sms-spam-collection-dataset)
 
-If you use any of these, please cite them in your notebook.
+If you use any of these, please cite them in your notebook. Please don't use any datasets with emails from Enron, since they might include some of the unseen emails.
 
 ## Submission
 
@@ -472,6 +438,7 @@ Please check that your notebook:
 
 - Runs from top to bottom without errors in a fresh Colab session, and has its random seeds set
 - Has three classifiers and an ensemble, with every metric reported for each of them
+- Has the line of ranks for the unseen emails
 - Has the error analysis (with at least 20 mistakes, or all of them if your models made fewer) and both kinds of adversarial tests
 - Shows all of your results and figures
 - Explains what you did and why, and cites any outside resources that you used
