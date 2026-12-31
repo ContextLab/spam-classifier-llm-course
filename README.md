@@ -155,19 +155,19 @@ Cross-validating a neural model means training it five times, which can take a w
 
 ## Part 3: Error Analysis (20 points)
 
-### Systematic Error Categorization (10 points)
+### Systematic Error Categorization
 
 1. **Find some mistakes**: Read through at least 20 misclassified emails (10 false positives and 10 false negatives). If your models made fewer mistakes than that, just look at all of them. Show me the relevant part of each email, rather than printing the whole thing (some of them are very long!).
 2. **Categorize them**: Sort the mistakes into patterns. For example, false positives (ham that was classified as spam) might include promotional emails or newsletters, and false negatives (spam that slipped through) might include sophisticated phishing.
 3. **Look for what they have in common** (e.g., words that show up in both spam and ham, short emails with little context, unusual formatting, or text that isn't in English).
 
-### Comparative Error Analysis (5 points)
+### Comparative Error Analysis
 
 - Do different models make different mistakes?
 - Are neural models better than traditional ones at catching certain types of spam?
 - Where does the ensemble help the most (if it helps)?
 
-### Feature Importance Analysis (5 points)
+### Feature Importance Analysis
 
 - For your traditional models, which features matter most? (Use the feature coefficients, or [SHAP](https://shap.readthedocs.io/) values, which estimate how much each feature contributed to a prediction.)
 - For your neural model, use attention visualization (which words does the model focus on?) or probing classifiers (small classifiers that you train on the model's internal representations, to see what information is in there)
