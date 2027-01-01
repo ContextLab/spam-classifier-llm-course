@@ -14,7 +14,7 @@ How does your email program know what's spam? In this assignment you'll build se
 
 Getting a high score on this dataset turns out to be pretty easy, so most of what you'll learn will come from figuring out *why* your classifiers work, and what they still get wrong.
 
-I designed this to be about a week of work, and you'll have a bit longer than that to do it (January 21 to February 1). That assumes you're using AI tools to help you write your code, so that you can spend most of your time on the analysis.
+I designed this to be about a week of work, and you'll have a bit longer than that to do it (January 22 to February 1). That assumes you're using AI tools to help you write your code, so that you can spend most of your time on the analysis.
 
 ## Learning Objectives
 
