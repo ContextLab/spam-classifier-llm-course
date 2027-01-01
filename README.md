@@ -36,7 +36,7 @@ The dataset ([`training.zip`](training.zip)) has two folders of plain text files
 - **spam/**: 12,956 spam emails
 - **ham/**: 12,331 legitimate ("ham") emails
 
-Much of the ham was sent or received by people at Enron (a large energy company) in the early 2000s, and the spam is from around the same time. Here are a few things to know before you start designing features:
+Much of the ham was sent or received by people at Enron (a large energy company) around 2000 and 2001. The spam comes from other places, and a lot of it looks like it's a few years newer. That means your classifiers might learn shortcuts, like the word "enron" or the year, that wouldn't help with anybody else's email. Keep an eye out for those when you look at which features matter! Here are a few things to know before you start designing features:
 
 - Somebody has already preprocessed the emails. The text is all lowercase (other than the word "Subject:" at the start of each email), and there are spaces around most of the punctuation marks.
 - There aren't any headers other than the subject line, so you can't tell who sent an email or which servers it passed through. (Some of the emails do have forwarded messages in them, though.)
@@ -47,6 +47,13 @@ There's also a second file, [`unseen_emails.zip`](unseen_emails.zip), with 2,000
 You may split the data however you like (e.g., train/validation/test), but always test on emails that you didn't use for training. Consider using stratified splits, so that each set has about the same proportion of spam.
 
 You may also add emails from [other spam datasets](#other-datasets-optional), as long as you cite your sources. If you do, check whether the classes are still balanced, and handle any imbalance appropriately. Please don't use any datasets with emails from Enron, since they might include some of the unseen emails.
+
+### Try It First
+
+There isn't a spam demo, but two of my other demos will give you some intuitions before you start:
+
+- The [sentiment demo](https://context-lab.com/llm-course/demos/sentiment/) is a text classifier too (it sorts text into positive and negative, rather than spam and ham). Type "This movie was terrible." and look at how each word votes in the Naive Bayes box. Then change it to "This movie was terr1ble." What happened to that word's vote? Next, try "The movie was good." Why does Naive Bayes get it wrong?
+- In the [tokenization demo](https://context-lab.com/llm-course/demos/tokenization/), type "viagra v1agra money m0ney" and look at how BERT cuts up each word. What might that mean for a spammer who swaps characters?
 
 ---
 
@@ -59,7 +66,7 @@ You'll train two traditional classifiers and one neural one, and then build an e
 Implement **two** of these:
 
 - **Naive Bayes** with TF-IDF features
-- **Support Vector Machine (SVM)** with TF-IDF features
+- **Support Vector Machine (SVM)** with TF-IDF features (`LinearSVC` is much faster than `SVC` here. It gives scores rather than probabilities, but you can use `decision_function` for the ROC curves.)
 - **Logistic Regression** with engineered features
 - **Random Forest** with custom feature extraction
 
@@ -91,8 +98,8 @@ If you're using a pre-trained model, you'll need to fine-tune it on this dataset
 Combine the predictions of your three classifiers. For example, you could use:
 
 - **Voting** (a majority vote or weighted average)
-- **Stacking** (training another classifier on the outputs of your models)
-- **Boosting** (if you're using multiple traditional classifiers)
+- **Stacking** (training another classifier on the outputs of your models). Train it on their predictions for emails that they weren't trained on, like your validation set.
+- **A cascade** (using a fast classifier first, and only sending the emails that it isn't sure about to a slower one)
 
 Describe your strategy. Then run the ensemble and each of the individual models on the same emails, and compare how they do. If the ensemble doesn't come out on top, that's OK! Your individual models will probably be so good that there isn't much left to improve.
 
@@ -157,7 +164,7 @@ Cross-validating a neural model means training it five times, which can take a w
 
 ### Systematic Error Categorization
 
-1. **Find some mistakes**: Read through at least 20 misclassified emails (10 false positives and 10 false negatives). If your models made fewer mistakes than that, just look at all of them. Show me the relevant part of each email, rather than printing the whole thing (some of them are very long!).
+1. **Find some mistakes**: Read through at least 20 misclassified emails (from any of your models), with about 10 false positives and 10 false negatives. If there aren't 10 of one kind, look at all of those, and make up the difference with the other kind. If your models made fewer than 20 mistakes in total, just look at all of them. Show me the relevant part of each email, rather than printing the whole thing (some of them are very long!).
 2. **Categorize them**: Sort the mistakes into patterns. For example, false positives (ham that was classified as spam) might include promotional emails or newsletters, and false negatives (spam that slipped through) might include sophisticated phishing.
 3. **Look for what they have in common** (e.g., words that show up in both spam and ham, short emails with little context, unusual formatting, or text that isn't in English).
 
@@ -184,6 +191,8 @@ Cross-validating a neural model means training it five times, which can take a w
 ### Create Adversarial Examples (5 points)
 
 Write at least **5 emails** of your own that should be classified as spam, but that try to avoid getting caught. Use techniques that real spammers use (e.g., swapping characters, as in "V1agra", or adding legitimate text). Test them on all of your classifiers. Which models hold up best?
+
+Put your emails through the same preprocessing as the training data (e.g., lowercase, with a "Subject:" line) before you classify them. Try a few ordinary emails, too! Your classifiers learned what "ham" looks like from one company's email about 25 years ago, so they might be suspicious of yours.
 
 ### Robustness Analysis (5 points)
 
@@ -392,7 +401,7 @@ Try not to spend all of your time chasing the highest possible score. I'd much r
 
 ## Using AI
 
-You're encouraged to use ChatGPT, Claude, or Copilot to:
+You're encouraged to use Claude, ChatGPT, Gemini, or any other AI tool (including models that run on your own computer) ([here's how to set one up](https://context-lab.com/llm-course/coding-agents/)) to:
 - Write code for loading the data, training the models, and making figures
 - Debug errors
 
